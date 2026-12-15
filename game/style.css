@@ -1,0 +1,28 @@
+/* Twinlight Atlas shell: the whole game is one 1280x800 canvas, letterboxed
+   on a deep-indigo desk so it reads as an open atlas under lamplight. */
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden;
+  background:
+    radial-gradient(1100px 620px at 50% 38%, #232a52 0%, #141936 55%, #0b0f26 100%);
+  font-family: Georgia, "Times New Roman", serif;
+}
+#stage {
+  position: fixed; inset: 0;
+  display: grid; place-items: center;
+}
+#game {
+  width: min(100vw, calc(100vh * 1.6));
+  height: min(100vh, calc(100vw / 1.6));
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .55), 0 0 0 1px rgba(216, 178, 106, .35);
+  touch-action: manipulation;
+  cursor: crosshair;
+}
+/* Screen-reader status line: announced, never painted. */
+#status {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
